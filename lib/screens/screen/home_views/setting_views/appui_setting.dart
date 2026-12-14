@@ -108,10 +108,11 @@ class _AppUISettingsState extends State<AppUISettings> {
                     subtitle: l10n.appuiLastFmPicksSubtitle,
                     value: state.lFMPicks,
                     onChanged: (v) {
-                      context.read<SettingsCubit>().setLastFMExpore(v);
+                      final settingsCubit = context.read<SettingsCubit>();
+                      settingsCubit.setLastFMExpore(v);
                       if (v && LastFmAPI.initialized == false) {
                         Future.delayed(const Duration(milliseconds: 500), () {
-                          context.read<SettingsCubit>().setLastFMExpore(false);
+                          settingsCubit.setLastFMExpore(false);
                         });
                         SnackbarService.showMessage(l10n.appuiLoginToLastFm);
                       }

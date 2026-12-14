@@ -2103,7 +2103,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateUpToDate.
   ///
   /// In en, this message translates to:
-  /// **'Bloomee🌸 is up-to-date!!!'**
+  /// **'Music-hub is up-to-date!!!'**
   String get updateUpToDate;
 
   /// No description provided for @updateViewPreRelease.
@@ -2121,7 +2121,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateNewVersionAvailable.
   ///
   /// In en, this message translates to:
-  /// **'New Version of Bloomee🌸 is now available!!'**
+  /// **'New Version of Music-hub is now available!!'**
   String get updateNewVersionAvailable;
 
   /// No description provided for @updateVersion.
@@ -2679,19 +2679,19 @@ abstract class AppLocalizations {
   /// No description provided for @aboutTipQuote.
   ///
   /// In en, this message translates to:
-  /// **'Enjoying Bloomee? A small tip keeps it blooming. 🌸'**
+  /// **'Have feedback or ideas? Contact will be available in a future update.'**
   String get aboutTipQuote;
 
   /// No description provided for @aboutTipButton.
   ///
   /// In en, this message translates to:
-  /// **'I\'ll help'**
+  /// **'Contact'**
   String get aboutTipButton;
 
   /// No description provided for @aboutTipDesc.
   ///
   /// In en, this message translates to:
-  /// **'I want Bloomee to keep improving.'**
+  /// **'No public contact channel is enabled yet.'**
   String get aboutTipDesc;
 
   /// No description provided for @aboutGitHub.
@@ -2973,7 +2973,7 @@ abstract class AppLocalizations {
   /// No description provided for @importBloomeeFiles.
   ///
   /// In en, this message translates to:
-  /// **'Import Bloomee Files'**
+  /// **'Import Music-hub Files'**
   String get importBloomeeFiles;
 
   /// No description provided for @importM3UFiles.
@@ -3549,7 +3549,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateAvailableBody.
   ///
   /// In en, this message translates to:
-  /// **'New Version of Bloomee🌸 is now available!\n\nVersion: {ver}+{build}'**
+  /// **'New Version of Music-hub is now available!\n\nVersion: {ver}+{build}'**
   String updateAvailableBody(String ver, String build);
 
   /// No description provided for @pluginSnackbarInstalled.

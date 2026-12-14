@@ -1150,7 +1150,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get updateCheckTitle => 'अपडेट्स चेक करें';
 
   @override
-  String get updateUpToDate => 'Bloomee🌸 पूरी तरह से अपडेटेड है!';
+  String get updateUpToDate => 'Music-hub पूरी तरह से अपडेटेड है!';
 
   @override
   String get updateViewPreRelease => 'नया प्री-रिलीज़ वर्शन देखें';
@@ -1162,7 +1162,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get updateNewVersionAvailable =>
-      'Bloomee🌸 का एक नया वर्शन उपलब्ध है!';
+      'Music-hub का एक नया वर्शन उपलब्ध है!';
 
   @override
   String updateVersion(String ver, String build) {
@@ -1987,7 +1987,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String updateAvailableBody(String ver, String build) {
-    return 'Bloomee🌸 का नया वर्शन आ गया है!\n\nवर्शन: $ver+$build';
+    return 'Music-hub का नया वर्शन आ गया है!\n\nवर्शन: $ver+$build';
   }
 
   @override

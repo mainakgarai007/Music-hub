@@ -1143,7 +1143,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateCheckTitle => 'Check for Updates';
 
   @override
-  String get updateUpToDate => 'Bloomee🌸 is up-to-date!!!';
+  String get updateUpToDate => 'Music-hub is up-to-date!!!';
 
   @override
   String get updateViewPreRelease => 'View Latest Pre-Release';
@@ -1155,7 +1155,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateNewVersionAvailable =>
-      'New Version of Bloomee🌸 is now available!!';
+      'New Version of Music-hub is now available!!';
 
   @override
   String updateVersion(String ver, String build) {
@@ -1472,13 +1472,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutTipQuote =>
-      'Enjoying Bloomee? A small tip keeps it blooming. 🌸';
+      'Have feedback or ideas? Contact will be available in a future update.';
 
   @override
-  String get aboutTipButton => 'I\'ll help';
+  String get aboutTipButton => 'Contact';
 
   @override
-  String get aboutTipDesc => 'I want Bloomee to keep improving.';
+  String get aboutTipDesc => 'No public contact channel is enabled yet.';
 
   @override
   String get aboutGitHub => 'GitHub';
@@ -1974,7 +1974,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String updateAvailableBody(String ver, String build) {
-    return 'New Version of Bloomee🌸 is now available!\n\nVersion: $ver+$build';
+    return 'New Version of Music-hub is now available!\n\nVersion: $ver+$build';
   }
 
   @override

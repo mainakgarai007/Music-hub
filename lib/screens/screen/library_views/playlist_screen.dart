@@ -713,10 +713,9 @@ class _PlaylistViewState extends State<PlaylistView> {
 
   Future<void> _handleDownload(BuildContext context, CurrentPlaylistState state,
       AppLocalizations l10n) async {
-    final items =
-        (await context.read<CurrentPlaylistCubit>().ensureAllTracksLoaded())
-            .tracks;
-    if (items.isEmpty) return;
+    final cubit = context.read<CurrentPlaylistCubit>();
+    final items = (await cubit.ensureAllTracksLoaded()).tracks;
+    if (items.isEmpty || !context.mounted) return;
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -749,7 +748,7 @@ class _PlaylistViewState extends State<PlaylistView> {
       ),
     );
 
-    if (confirmed == true && mounted) {
+    if (confirmed == true && context.mounted) {
       await _showAddToDownloadProgress(context, items, l10n);
       SnackbarService.showMessage(l10n.snackbarSongsAddedToQueue(items.length));
     }
@@ -757,6 +756,7 @@ class _PlaylistViewState extends State<PlaylistView> {
 
   Future<void> _showAddToDownloadProgress(
       BuildContext context, List<Track> items, AppLocalizations l10n) async {
+    final downloaderCubit = context.read<DownloaderCubit>();
     await showDialog(
       context: context,
       barrierDismissible: false,
@@ -769,9 +769,7 @@ class _PlaylistViewState extends State<PlaylistView> {
           for (final song in items) {
             setStateRef(() => currentTitle = song.title);
             try {
-              context
-                  .read<DownloaderCubit>()
-                  .downloadSong(song, showSnackbar: false);
+              downloaderCubit.downloadSong(song, showSnackbar: false);
             } catch (_) {}
             await Future.delayed(const Duration(milliseconds: 100));
             setStateRef(() => completed++);

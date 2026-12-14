@@ -487,8 +487,8 @@ class ImportExportService {
           showDialog(
             context: context,
             barrierDismissible: false,
-            builder: (ctx) => WillPopScope(
-              onWillPop: () async => false,
+            builder: (ctx) => PopScope(
+              canPop: false,
               child: Center(
                 child: Container(
                   padding: const EdgeInsets.all(24),
@@ -582,8 +582,8 @@ class ImportExportService {
           showDialog(
             context: context,
             barrierDismissible: false,
-            builder: (ctx) => WillPopScope(
-              onWillPop: () async => false,
+            builder: (ctx) => PopScope(
+              canPop: false,
               child: Center(
                 child: Container(
                   padding: const EdgeInsets.all(24),
