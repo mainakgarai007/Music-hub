@@ -240,8 +240,9 @@ class ChangelogScreen extends StatelessWidget {
         leading: IconButton(
             icon: const Icon(Icons.arrow_back_ios_new, color: Colors.white70),
             onPressed: () async {
-              await Navigator.of(context).maybePop();
-              Navigator.of(context).push(PageRouteBuilder(
+              final navigator = Navigator.of(context);
+              await navigator.maybePop();
+              navigator.push(PageRouteBuilder(
                 pageBuilder: (_, __, ___) => const About(),
                 transitionsBuilder: (_, animation, secondaryAnimation, child) {
                   final offsetAnimation = Tween<Offset>(

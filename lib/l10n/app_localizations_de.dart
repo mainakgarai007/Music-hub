@@ -1153,7 +1153,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get updateCheckTitle => 'Update-Suche';
 
   @override
-  String get updateUpToDate => 'Bloomee🌸 ist auf dem neuesten Stand!!!';
+  String get updateUpToDate => 'Music-hub ist auf dem neuesten Stand!!!';
 
   @override
   String get updateViewPreRelease => 'Neueste Pre-Release ansehen';
@@ -1165,7 +1165,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get updateNewVersionAvailable =>
-      'Neue Version von Bloomee🌸 verfügbar!';
+      'Neue Version von Music-hub verfügbar!';
 
   @override
   String updateVersion(String ver, String build) {
@@ -1990,7 +1990,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String updateAvailableBody(String ver, String build) {
-    return 'Neue Version von Bloomee🌸 verfügbar!\n\nVersion: $ver+$build';
+    return 'Neue Version von Music-hub verfügbar!\n\nVersion: $ver+$build';
   }
 
   @override

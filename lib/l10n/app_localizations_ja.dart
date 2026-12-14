@@ -1064,7 +1064,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updateCheckTitle => '更新の確認';
 
   @override
-  String get updateUpToDate => 'Bloomee🌸 は最新の状態です！';
+  String get updateUpToDate => 'Music-hub は最新の状態です！';
 
   @override
   String get updateViewPreRelease => '最新のプレリリースを表示';
@@ -1075,7 +1075,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get updateNewVersionAvailable => 'Bloomee🌸 の新しいバージョンが利用可能です！';
+  String get updateNewVersionAvailable => 'Music-hub の新しいバージョンが利用可能です！';
 
   @override
   String updateVersion(String ver, String build) {
@@ -1548,7 +1548,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importNoteTitle => '注記';
 
   @override
-  String get importNoteMessage => 'Music-hub のバックアップまたはプレイリストのエクスポートを選択してください。互換性のある JSON ファイルも他のソースからインポートできます。';
+  String get importNoteMessage =>
+      'Music-hub のバックアップまたはプレイリストのエクスポートを選択してください。互換性のある JSON ファイルも他のソースからインポートできます。';
 
   @override
   String get importTitle => 'インポート';
@@ -1854,7 +1855,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String updateAvailableBody(String ver, String build) {
-    return 'Bloomee🌸 の新しいバージョンが利用可能です！\n\nバージョン: $ver+$build';
+    return 'Music-hub の新しいバージョンが利用可能です！\n\nバージョン: $ver+$build';
   }
 
   @override

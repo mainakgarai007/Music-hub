@@ -113,13 +113,12 @@ class _DownloadSettingsState extends State<DownloadSettings> {
                     onTap: Platform.isAndroid
                         ? () {}
                         : () async {
+                            final settingsCubit = context.read<SettingsCubit>();
                             FilePicker.platform
                                 .getDirectoryPath()
                                 .then((value) {
                               if (value != null) {
-                                context
-                                    .read<SettingsCubit>()
-                                    .setDownPath(value);
+                                settingsCubit.setDownPath(value);
                               }
                             });
                           },

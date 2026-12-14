@@ -112,13 +112,12 @@ class _LastDotFMState extends State<LastDotFM> {
                     subtitle: l10n.lastfmScrobbleTracksSubtitle,
                     value: settingsState.lastFMScrobble,
                     onChanged: (value) {
-                      context.read<SettingsCubit>().setLastFMScrobble(value);
+                      final settingsCubit = context.read<SettingsCubit>();
+                      settingsCubit.setLastFMScrobble(value);
                       if (value && LastFmAPI.initialized == false) {
                         SnackbarService.showMessage(l10n.lastfmAuthFirst);
                         Future.delayed(const Duration(milliseconds: 500), () {
-                          context
-                              .read<SettingsCubit>()
-                              .setLastFMScrobble(false);
+                          settingsCubit.setLastFMScrobble(false);
                         });
                       }
                     },

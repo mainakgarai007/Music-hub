@@ -86,6 +86,17 @@ class _LocalMusicScreenState extends State<LocalMusicScreen> {
     return '...${normalized.substring(normalized.length - 35)}';
   }
 
+  Future<_DeleteResult?> _showDeleteConfirmDialog(
+      Track track, List<String> linkedPlaylists) {
+    return showDialog<_DeleteResult>(
+      context: context,
+      builder: (ctx) => _DeleteConfirmDialog(
+        trackTitle: track.title,
+        linkedPlaylists: linkedPlaylists,
+      ),
+    );
+  }
+
   Future<void> _handleDelete(Track track) async {
     final cubit = context.read<LocalMusicCubit>();
     try {
@@ -94,13 +105,7 @@ class _LocalMusicScreenState extends State<LocalMusicScreen> {
       final shouldConfirm = await cubit.shouldConfirmDelete();
 
       if (shouldConfirm) {
-        final result = await showDialog<_DeleteResult>(
-          context: context,
-          builder: (context) => _DeleteConfirmDialog(
-            trackTitle: track.title,
-            linkedPlaylists: linkedPlaylists,
-          ),
-        );
+        final result = await _showDeleteConfirmDialog(track, linkedPlaylists);
 
         if (!mounted || result == null) {
           return;

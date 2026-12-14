@@ -322,6 +322,8 @@ Future<void> _onRestoreTap(BuildContext context) async {
       return;
     }
 
+    if (!context.mounted) return;
+
     // 3) Show options dialog: which parts to restore (defaults all true)
     final options = await showDialog<_RestoreOptions?>(
       context: context,
@@ -432,6 +434,7 @@ Future<void> _onRestoreTap(BuildContext context) async {
 
     // If user cancelled options dialog
     if (options == null) return;
+    if (!context.mounted) return;
 
     // 4) Show final confirmation with warning (user must confirm)
     final confirmed = await showDialog<bool>(
@@ -476,16 +479,18 @@ Future<void> _onRestoreTap(BuildContext context) async {
       // user cancelled final confirmation
       return;
     }
+    if (!context.mounted) return;
 
     // 5) Show non-dismissible progress dialog and capture its context
-    BuildContext? progressDialogContext;
+    final rootNavigator = Navigator.of(context, rootNavigator: true);
+    NavigatorState? progressDialogNavigator;
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (ctx) {
-        progressDialogContext = ctx; // capture
-        return WillPopScope(
-          onWillPop: () async => false,
+        progressDialogNavigator = Navigator.of(ctx); // capture
+        return PopScope(
+          canPop: false,
           child: AlertDialog(
             backgroundColor: const Color.fromARGB(255, 24, 24, 24),
             content: Column(
@@ -526,10 +531,10 @@ Future<void> _onRestoreTap(BuildContext context) async {
       };
     } finally {
       // Always attempt to close the progress dialog using captured context
-      if (progressDialogContext != null) {
+      if (progressDialogNavigator != null) {
         try {
-          if (Navigator.of(progressDialogContext!).canPop()) {
-            Navigator.of(progressDialogContext!).pop();
+          if (progressDialogNavigator!.canPop()) {
+            progressDialogNavigator!.pop();
           }
         } catch (e) {
           log("Failed to pop progress dialog: $e", name: "StorageSetting");
@@ -537,8 +542,8 @@ Future<void> _onRestoreTap(BuildContext context) async {
       } else {
         // Fallback: try to pop root navigator (best-effort)
         try {
-          if (Navigator.of(context, rootNavigator: true).canPop()) {
-            Navigator.of(context, rootNavigator: true).pop();
+          if (rootNavigator.canPop()) {
+            rootNavigator.pop();
           }
         } catch (_) {}
       }
@@ -564,6 +569,7 @@ Future<void> _onRestoreTap(BuildContext context) async {
       }
     }
 
+    if (!context.mounted) return;
     await _showResultDialog(context, success: success, errors: errors);
   } catch (e, st) {
     log("Unexpected error in restore flow: $e\n$st", name: "StorageSetting");
